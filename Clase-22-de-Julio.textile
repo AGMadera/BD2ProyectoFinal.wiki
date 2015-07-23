@@ -16,3 +16,13 @@ INSERT INTO PRODUCTO VALUES(my_id, my_nombre, my_costo);
 END;
 /
 </pre></code>
+
+Paso 3: Generar un disparador de tipo "BEFORE" que valide el costo del producto, que lance una excepción si se trata de poner un costo negativo. <pre><code> CREATE OR REPLACE TRIGGER DISPARADOR_PRODUCTO BEFORE INSERT ON producto FOR
+EACH ROW
+BEGIN
+IF :NEW.costo<0 THEN
+RAISE_APPLICATION_ERROR(-20001, 'NO PUEDES INTRODUCIR COSTOS MENORES QUE CERO');
+END IF;
+END;
+/ 
+</pre></code>
