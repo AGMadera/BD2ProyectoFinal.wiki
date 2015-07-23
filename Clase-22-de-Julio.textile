@@ -26,3 +26,8 @@ END IF;
 END;
 / 
 </pre></code>
+
+Paso 4: Generar un cliente desktop para guardar un producto, usando un el procedimiento creado. Verificar que si se introduce un costo negativo el disparador valide como se espera. <pre><code>
+
+
+</pre></code>
