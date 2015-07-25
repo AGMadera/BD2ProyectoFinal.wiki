@@ -5,7 +5,9 @@ id_producto INTEGER,
 nombre VARCHAR2(180),
 costo float
 );
-</pre></code>
+
+</pre>
+</code>
 
 
 Paso 2: Generar un procedimiento para guardar un producto.<pre><code>CREATE OR REPLACE PROCEDURE GUARDAR_PRODUCTO(my_id IN INTEGER,
@@ -15,7 +17,9 @@ BEGIN
 INSERT INTO PRODUCTO VALUES(my_id, my_nombre, my_costo);
 END;
 /
-</pre></code>
+
+</pre>
+</code>
 
 Paso 3: Generar un disparador de tipo "BEFORE" que valide el costo del producto, que lance una excepción si se trata de poner un costo negativo. <pre><code> CREATE OR REPLACE TRIGGER DISPARADOR_PRODUCTO BEFORE INSERT ON producto FOR
 EACH ROW
