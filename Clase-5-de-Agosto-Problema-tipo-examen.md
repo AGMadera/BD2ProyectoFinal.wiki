@@ -1,7 +1,7 @@
 Problema: Se tienen los datos de un trabajador y son nombre, paterno y teléfono.
 El trabajador tiene un sueldo base de 4000 pesos y se le desea hacer depósitos de 4000 considerando las horas extras, cada hora se paga a 80 pesos:
 
-1. Aplicar la normalizacion
+1- Aplicar la normalizacion
 
 <pre>
 <code>
@@ -37,7 +37,7 @@ NOMAXVALUE;
 </pre>
 </code>
 
-2. Crear un procedimiento para pagar la nómina, considerando el id del trabajador y las horas extras.
+2- Crear un procedimiento para pagar la nómina, considerando el id del trabajador y las horas extras.
 <pre>
 <code>
 CREATE OR REPLACE PROCEDURE GUARDAR_trabajador(
@@ -55,7 +55,7 @@ END;
 <pre>
 <code>
 CREATE OR REPLACE PROCEDURE Generar_nomina(
-my_id_trabajador out integer, my_nombre in varchar2, my_paterno in varchar2, my_telefono in varchar2,
+my_nombre in varchar2, my_paterno in varchar2, my_telefono in varchar2,
 my_id_nomina out integer, my_sueldoBase in float, my_horasExtras in integer)
 AS
 VALOR_id_trabajador integer;
@@ -66,7 +66,17 @@ insert into nomina VALUES (my_id_nomina, VALOR_id_trabajador, my_sueldoBase, my_
 END;
 /
 
+DECLARE 
+VALOR integer;
+BEGIN
+Generar_nomina('Juan', 'Campos','55-22-44',VALOR,4000,0);
+END;
+/
+
+SELECT * FROM trabajador
+select * from nomina
+
 </pre>
 </code>
 
-3. Crear un disparador que impida que se realice un deposito que no sea en los días 28
+3- Crear un disparador que impida que se realice un deposito que no sea en los días 28
