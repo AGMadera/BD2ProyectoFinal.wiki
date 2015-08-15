@@ -17,5 +17,53 @@
             Etiqueta_aviso.setText(ex.getMessage());
         }
 
-<pre>
-<code>
+</pre>
+</code>
+Accion buscar
+
+</code>                                    
+</pre>
+private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {                                         
+        // TODO add your handling code here:
+        
+        try{
+            Connection con=Conexion.conectarse();
+            Statement st =con.createStatement();
+            ResultSet res=st.executeQuery("SELECT * From PELICULA");
+            int filas=0;
+            while(res.next()){
+                Integer id= res.getInt(1);
+                String nombre=res.getString(2);
+                String genero=res.getString(3);
+                String clasificacion=res.getString(4);
+                String sinopsis=res.getString(5);
+                System.out.println("id"+id+"nombre"+nombre+"genero"+genero+"clasificacion"+clasificacion+"sinopsis"+sinopsis);
+                filas++;
+            }
+
+            jTable2.setModel(new javax.swing.table.DefaultTableModel(new String[]{"id","nombre","genero","clasificacion","sinopsis"}, filas));
+            ResultSet res2=st.executeQuery("SELECT * From PELICULA");
+            int fila=0;
+            while(res2.next()){
+                Integer id= res2.getInt(1);
+                String nombre=res2.getString(2);
+                String genero=res.getString(3);
+                String clasificacion=res.getString(4);
+                String sinopsis=res.getString(5);
+                jTable2.setValueAt(id, fila, 0);
+                jTable2.setValueAt(nombre, fila, 1);
+                jTable2.setValueAt(genero, fila, 2);
+                jTable2.setValueAt(clasificacion, fila, 3);
+                jTable2.setValueAt(sinopsis, fila, 4);
+                
+                fila++;
+            }
+        }catch(Exception e){
+
+        }
+        
+        
+        
+    }    
+</code>                                    
+</pre>
