@@ -67,3 +67,65 @@ private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {
     }    
 </code>                                    
 </pre>
+Accion Actualizar
+
+<pre>
+<code>
+
+Conexion c=new Conexion();
+        try{
+            Connection con=c.conectarse();
+            CallableStatement callate=con.prepareCall("{call ACTUALIZAR_PELICULA(?,?,?,?,?)}");
+            
+            callate.setString(1,AcIdPeli.getText());
+            callate.setString(2,AcNomPeli.getText());
+            callate.setString(3,AcGenPeli.getText());
+            callate.setString(4,AcClasPeli.getText());
+            callate.setString(5,sinopsPeli1.getText());
+            
+            con.close();
+            
+            Etiqueta_aviso1.setText("La pelicula se actualizo");
+        }catch(Exception ex){
+         Etiqueta_aviso1.setText(ex.getMessage());
+        }
+</code>                                    
+</pre>
+
+Accion borrar
+<pre>
+<code>
+  Conexion c=new Conexion();
+        try{
+            Connection con=c.conectarse();
+            CallableStatement callate=con.prepareCall("{call BORRAR_PELICULA(?)}");
+            
+            callate.setString(1,AcIdPeli.getText());
+            
+            
+            con.close();
+            
+            Etiqueta_aviso2.setText("La pelicula se borro");
+        }catch(Exception ex){
+         Etiqueta_aviso2.setText(ex.getMessage());
+        }
+</code>
+</pre>
+ 
+Conexion a la DB
+
+<pre>
+<code>
+import java.sql.*;
+public class Conexion {
+    
+    public static Connection conectarse()throws Exception{
+        String url="jdbc:oracle:thin:@localhost:1521:ORCL";
+       Class.forName("oracle.jdbc.OracleDriver");
+       Connection con=DriverManager.getConnection(url,"system","Unitec2015");
+       return con;
+    }
+    
+}
+</code>
+</pre>
